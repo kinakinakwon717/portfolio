@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../fonts/geist.css">
+<script>
+window.addEventListener('message',function(e){if(e.data==='pptshow')window.dispatchEvent(new Event('pptshow'));});
+document.addEventListener('keydown',function(e){var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown')parent.postMessage({nav:1},'*');
+  if(k==='ArrowLeft'||k==='PageUp')parent.postMessage({nav:-1},'*');});
+</script>
+<meta charset="utf-8">
+<title>Kina Kwon · Portfolio</title>
+<style>
+  :root{
+    --ink:#16131F; --cream:#FBF8F1;
+    --lav:#E5DEFA; --lav2:#C9BBF7; --vio:#6E5BD8;
+    --lime:#91C84B; --lime2:#C6F17E;
+    --spring:cubic-bezier(.34,1.56,.64,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1280px;height:720px;overflow:hidden;background:var(--cream)}
+  body{font-family:'Geist',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .stage{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;background:var(--cream)}
+
+  /* background: dot grid + soft color fields + grain */
+  .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(22,19,31,.16) 1.3px,transparent 1.4px);background-size:26px 26px}
+  .field{position:absolute;border-radius:50%;filter:blur(70px)}
+  .f1{width:520px;height:420px;left:-120px;top:-140px;background:var(--lav);opacity:.9}
+  .f2{width:460px;height:380px;right:-60px;bottom:-60px;background:var(--lime2);opacity:.55}
+  .grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .15  0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+  /* left */
+  .left{position:absolute;left:72px;top:66px;width:680px}
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--lime2);
+    font-size:13px;font-weight:700;letter-spacing:.3em;opacity:0;transform:translateY(-14px)}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--lime2);animation:blink 1.4s steps(1) infinite}
+  .play .pill{animation:pop .6s var(--spring) .05s forwards}
+
+  .name{position:relative;margin-top:30px;font-size:128px;line-height:1;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+  .name .w{position:relative;display:inline-block}
+  .name .hl{position:absolute;left:-8px;right:-10px;bottom:8px;height:44px;background:var(--lime2);border-radius:6px;
+    transform:scaleX(0) skewX(-8deg);transform-origin:left;z-index:0}
+  .play .name .hl{animation:swipe .7s cubic-bezier(.7,0,.2,1) 1.05s forwards}
+  .name .ch{position:relative;z-index:1;display:inline-block;opacity:0;transform:translateY(70px) scale(.6)}
+  .play .name .ch{animation:bounce .75s var(--spring) forwards}
+  .name .sp{display:inline-block;width:.24em}
+  @keyframes bounce{to{opacity:1;transform:none}}
+  @keyframes swipe{to{transform:scaleX(1) skewX(-8deg)}}
+
+  .roles{margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .chip{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:2.5px solid var(--ink);border-radius:999px;
+    font-size:21px;font-weight:600;background:#fff;opacity:0;transform:translateX(-30px)}
+  .row2{display:flex;align-items:center;gap:12px}
+  .doodle{width:62px;height:44px;flex:none;margin-left:14px}
+  .doodle path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120}
+  .chip.target{background:var(--lav);font-weight:800;font-size:23px;box-shadow:5px 5px 0 var(--ink)}
+  .play .chip.from{animation:slide .6s var(--spring) 1.25s forwards}
+  .play .doodle path{animation:draw .7s ease-out 1.5s forwards}
+  .play .chip.target{animation:slide .6s var(--spring) 1.75s forwards}
+  @keyframes slide{to{opacity:1;transform:none}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  .tag{position:absolute;left:72px;top:556px;font-size:18px;font-weight:500;display:flex;align-items:center;gap:10px}
+  .tag .caret{display:inline-block;width:2.5px;height:22px;background:var(--ink);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* stickers */
+  .badge{position:absolute;left:612px;top:396px;width:134px;height:134px;opacity:0;transform:scale(0) rotate(-40deg)}
+  .play .badge{animation:stick .8s var(--spring) 2.1s forwards}
+  .badge .ring{position:absolute;inset:0;animation:spin 14s linear infinite}
+  .badge .disc{position:absolute;inset:0;border-radius:50%;background:var(--lime);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+  .badge text{font-size:11.4px;font-weight:800;letter-spacing:.18em;fill:var(--ink)}
+  .badge .core{position:absolute;left:41px;top:41px;width:52px;height:52px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes stick{to{opacity:1;transform:none}}
+  .spark{position:absolute;opacity:0;transform:scale(0)}
+  .spark path{fill:var(--lime2);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+  .spark.v path{fill:var(--lav2)}
+  .play .spark{animation:stick .6s var(--spring) forwards}
+  .spark svg{display:block;animation:twinkle 3.2s ease-in-out infinite}
+  @keyframes twinkle{50%{transform:rotate(25deg) scale(.82)}}
+  .s1{left:668px;top:120px;width:46px;height:46px}
+  .s2{left:1176px;top:36px;width:54px;height:54px;z-index:5}
+  .s3{left:740px;top:560px;width:30px;height:30px}
+
+  /* bento */
+  .bento{position:absolute;left:790px;top:64px;width:418px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{position:relative;height:240px;-webkit-perspective:1000px;perspective:1000px;cursor:pointer;opacity:0;transform:translateY(-120px) rotate(-6deg)}
+  .card.wide{grid-column:1 / 3;height:206px}
+  .play .card{animation:drop .9s var(--spring) forwards}
+  .play .card.c1{animation-delay:.5s}
+  .play .card.c2{animation-delay:.7s;}
+  .play .card.c3{animation-delay:.85s}
+  @keyframes drop{to{opacity:1;transform:none}}
+  .press{position:absolute;inset:0;border-radius:22px;box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+  .card:hover .press{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+  .card:active .press{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+  .flip{position:absolute;inset:0;transition:transform .75s var(--spring);-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+  .card.on .flip{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:22px;padding:22px 24px;overflow:hidden;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column}
+  .c1 .front{background:var(--lav)}
+  .c2 .front{background:var(--lime2)}
+  .c3 .front{background:#fff}
+  .face .top{display:flex;justify-content:space-between;align-items:center}
+  .face .idx{font-size:12px;font-weight:800;letter-spacing:.2em}
+  .face .plus{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;background:#fff;transition:transform .3s var(--spring)}
+  .card:hover .plus{transform:rotate(90deg)}
+  .num{margin-top:auto;font-size:76px;font-weight:800;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
+  .c2 .num{font-size:60px}
+  .c3 .num{font-size:70px}
+  .num small{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-left:6px}
+  .num small.full{font-size:inherit;margin-left:0;letter-spacing:inherit}
+  .lbl{margin-top:10px;font-size:16px;font-weight:500;line-height:1.3}
+  .back{transform:rotateY(180deg);background:var(--ink);color:#fff;justify-content:center}
+  .back .k{display:inline-block;align-self:flex-start;padding:5px 10px;border-radius:999px;background:var(--lime2);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.2em}
+  .back .h{margin-top:14px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .back .d{margin-top:8px;font-size:16px;color:#D9D2F5;line-height:1.35}
+  .c2 .back .h,.c3 .back .h{font-size:22px}
+  .c2 .back .d,.c3 .back .d{font-size:15px}
+  .hint{position:absolute;left:790px;top:546px;font-size:13px;font-weight:600;letter-spacing:.04em;opacity:0;display:flex;align-items:center;gap:8px}
+  .hint span{display:inline-block;padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12px}
+  .play .hint{animation:slide .5s ease-out 2.6s forwards}
+
+  /* ticker tapes */
+  .tape{position:absolute;left:-40px;width:1360px;height:54px;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);overflow:hidden;display:flex;align-items:center}
+  .tape.t1{top:632px;background:var(--lime);transform:rotate(1.6deg)}
+  .tape.t2{top:640px;background:var(--ink);transform:rotate(-1.8deg)}
+  .track{display:flex;white-space:nowrap;will-change:transform}
+  .track span{font-size:20px;font-weight:800;letter-spacing:.02em;padding-right:26px}
+  .t2 .track{animation:marquee 26s linear infinite}
+  .t2 .track span{color:var(--cream)}
+  .t2 .track b{color:var(--lime2);font-weight:800;padding-right:26px}
+  .t1 .track{animation:marquee 30s linear infinite reverse}
+  .t1 .track span{color:var(--ink);font-size:16px;letter-spacing:.24em}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes pop{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="field f1"></div><div class="field f2"></div>
+  <div class="dots"></div>
+
+  <div class="left">
+    <span class="pill"><i></i>PORTFOLIO</span>
+    <h1 class="name" id="name"></h1>
+    <div class="roles">
+      <span class="chip from">Corporate Trainer</span>
+      <div class="row2">
+        <svg class="doodle" viewBox="0 0 62 44"><path d="M4 6 C 6 28, 22 36, 50 34 M41 25 L52 34 L40 42"/></svg>
+        <span class="chip target">Customer Education &amp; AI Enablement</span>
+      </div>
+    </div>
+  </div>
+  <p class="tag"><span id="typed"></span><span class="caret"></span></p>
+
+  <div class="badge" data-par="14">
+    <div class="disc"></div>
+    <svg class="ring" viewBox="0 0 134 134">
+      <defs><path id="circ" d="M67,67 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+      <text><textPath href="#circ" textLength="308" lengthAdjust="spacing">AI ENABLEMENT ✦ CUSTOMER EDUCATION ✦</textPath></text>
+    </svg>
+    <svg class="core" viewBox="0 0 52 52"><path d="M26 3 C28 18 34 24 49 26 C34 28 28 34 26 49 C24 34 18 28 3 26 C18 24 24 18 26 3Z" fill="#fff" stroke="#16131F" stroke-width="2.5" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="spark s1" data-par="-10" style="animation-delay:1.9s"><svg viewBox="0 0 52 52"><path d="M26 3 C28 18 34 24 49 26 C34 28 28 34 26 49 C24 34 18 28 3 26 C18 24 24 18 26 3Z"/></svg></div>
+  <div class="spark s2 v" data-par="8" style="animation-delay:1.2s"><svg viewBox="0 0 52 52"><path d="M26 3 C28 18 34 24 49 26 C34 28 28 34 26 49 C24 34 18 28 3 26 C18 24 24 18 26 3Z"/></svg></div>
+  <div class="spark s3" data-par="-6" style="animation-delay:2.3s"><svg viewBox="0 0 52 52"><path d="M26 3 C28 18 34 24 49 26 C34 28 28 34 26 49 C24 34 18 28 3 26 C18 24 24 18 26 3Z"/></svg></div>
+
+  <div class="bento">
+    <div class="card wide c1" data-to="216">
+      <div class="press"></div>
+      <div class="flip">
+        <div class="face front"><div class="top"><span class="idx">01 · TIME</span><span class="plus">+</span></div>
+          <div class="num"><span class="n">0</span><small>hrs</small></div>
+          <div class="lbl">Admin time saved per year</div></div>
+        <div class="face back"><span class="k">CASE 01</span>
+          <div class="h">Admin time down 89%</div>
+          <div class="d">20 h → 2 h 10 m a month</div></div>
+      </div>
+    </div>
+    <div class="card c2" data-to="960">
+      <div class="press"></div>
+      <div class="flip">
+        <div class="face front"><div class="top"><span class="idx">02 · REACH</span><span class="plus">+</span></div>
+          <div class="num"><span class="n">0</span><small class="full">K</small></div>
+          <div class="lbl">Threads views on the job platform</div></div>
+        <div class="face back"><span class="k">CASE 02</span>
+          <div class="h">Modu Gongchae</div>
+          <div class="d">Self-running job platform · 1,495 followers</div></div>
+      </div>
+    </div>
+    <div class="card c3" data-to="33">
+      <div class="press"></div>
+      <div class="flip">
+        <div class="face front"><div class="top"><span class="idx">03 · PEOPLE</span><span class="plus">+</span></div>
+          <div class="num"><span class="n">0</span></div>
+          <div class="lbl">Learners managed solo</div></div>
+        <div class="face back"><span class="k">CASE 01</span>
+          <div class="h">7 classes, one trainer</div>
+          <div class="d">165 Daily Reviews built</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><span>TAP</span> a card to flip it</p>
+
+  <div class="tape t1"><div class="track" id="t1"></div></div>
+  <div class="tape t2"><div class="track" id="t2"></div></div>
+  <div class="grain"></div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+
+  /* name letters, "Kwon" gets the highlighter */
+  var nameEl=document.getElementById('name'), words=['Kina','Kwon'], d=0.12;
+  words.forEach(function(w,wi){
+    var box=document.createElement('span'); box.className='w';
+    if(wi===1){var hl=document.createElement('span');hl.className='hl';box.appendChild(hl);}
+    for(var i=0;i<w.length;i++){var s=document.createElement('span');s.className='ch';s.textContent=w[i];s.style.animationDelay=d+'s';d+=0.07;box.appendChild(s);}
+    nameEl.appendChild(box);
+    if(wi===0){var sp=document.createElement('span');sp.className='sp';nameEl.appendChild(sp);}
+  });
+
+  /* tapes */
+  function fill(id,html,times){var t=document.getElementById(id),h='';for(var i=0;i<times;i++)h+=html;t.innerHTML=h+h;}
+  fill('t2','<span>Claude AI Agents</span><b>✦</b><span>Python</span><b>✦</b><span>Excel</span><b>✦</b><span>Google Drive</span><b>✦</b><span>GitHub</span><b>✦</b><span>Open API</span><b>✦</b>',2);
+  fill('t1','<span>KINA KWON ✦ PORTFOLIO ✦</span>',5);
+
+  /* count-up */
+  function ease(t){return 1-Math.pow(1-t,4);}
+  function countUp(){
+    document.querySelectorAll('.card').forEach(function(c,idx){
+      var to=+c.getAttribute('data-to'), n=c.querySelector('.n'), start=null, delay=1000+idx*180, dur=1500;
+      n.textContent='0';
+      function step(ts){ if(start===null)start=ts; var t=Math.min(1,Math.max(0,(ts-start-delay)/dur)); n.textContent=Math.round(to*ease(t)); if(t<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* typing */
+  var line='AI workflows built and run by one person', typedEl=document.getElementById('typed'), timer;
+  function type(){ clearTimeout(timer); typedEl.textContent=''; var k=0;
+    (function next(){ if(k<=line.length){typedEl.textContent=line.slice(0,k++); timer=setTimeout(next,k===1?2300:34);} })(); }
+
+  /* flip */
+  document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('click',function(){c.classList.toggle('on');}); });
+
+  /* sticker parallax */
+  var par=document.querySelectorAll('[data-par]');
+  stage.addEventListener('mousemove',function(e){
+    var x=e.clientX/1280-.5, y=e.clientY/720-.5;
+    par.forEach(function(el){var k=+el.getAttribute('data-par'); el.style.translate=(x*k)+'px '+(y*k)+'px';});
+  });
+
+  var last=0;
+  function play(){
+    var now=Date.now(); if(now-last<400)return; last=now;
+    stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play');
+    document.querySelectorAll('.card').forEach(function(c){c.classList.remove('on');});
+    countUp(); type();
+  }
+  window.addEventListener('pptshow',play);
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',play);}else{play();}
+})();
+</script>
+</body>
+</html>

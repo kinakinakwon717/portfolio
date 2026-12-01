@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kina Kwon · Customer Education &amp; AI Enablement Portfolio</title>
+<meta name="description" content="AI workflows built and run by one person. Corporate Trainer moving into Customer Education &amp; AI Enablement.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kina Kwon · Customer Education &amp; AI Enablement Portfolio">
+<meta property="og:description" content="AI workflows built and run by one person.">
+<meta property="og:image" content="https://kinakinakwon717.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kinakinakwon717.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M26 3C28 18 34 24 49 26C34 28 28 34 26 49C24 34 18 28 3 26C18 24 24 18 26 3Z' fill='%23C6F17E' stroke='%2316131F' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/geist.css">
+<style>
+  :root{--ink:#16131F;--cream:#FBF8F1;--lav:#E5DEFA;--lime2:#C6F17E}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--cream);color:var(--ink);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+  body{background-image:radial-gradient(rgba(22,19,31,.13) 1.2px,transparent 1.3px);background-size:24px 24px}
+  header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .brand{font-weight:800;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .brand i{width:9px;height:9px;border-radius:50%;background:#91C84B;border:2px solid var(--ink)}
+  .brand span{font-weight:500;opacity:.7}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);
+    font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.lime{background:var(--lime2)}
+  main{position:relative;display:flex;justify-content:center;align-items:flex-start}
+  .frame{position:relative;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--cream);box-shadow:8px 8px 0 var(--ink)}
+  .deck{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+  .deck iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+  .deck iframe.on{opacity:1;visibility:visible;transition:opacity .35s}
+  nav{height:72px;display:flex;align-items:center;justify-content:center;gap:16px}
+  .dots{display:flex;gap:8px}
+  .dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer;padding:0;transition:width .25s}
+  .dots button.on{width:30px;border-radius:999px;background:var(--ink)}
+  .count{font-size:13px;font-weight:700;letter-spacing:.12em;min-width:52px;text-align:center}
+  .rot{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--lime2);font-size:13px;font-weight:700;white-space:nowrap}
+  @media (max-width:640px){ header{padding:0 14px} .brand span{display:none} .btn{padding:7px 12px;font-size:13px} }
+  @media (orientation:portrait) and (max-width:640px){ .rot{display:block} }
+  @media (max-height:500px){ header{height:46px} nav{height:54px} .btn{padding:5px 12px;font-size:12px;box-shadow:2px 2px 0 var(--ink)} .frame{box-shadow:5px 5px 0 var(--ink)} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>Kina Kwon <span>· Customer Education &amp; AI Enablement</span></div>
+  <a class="btn lime" href="assets/Kina-Kwon-Portfolio.pdf" download>PDF ↓</a>
+</header>
+<main><div class="frame" id="frame"><div class="deck" id="deck">
+  <iframe src="slides/01.html" title="Cover" class="on"></iframe>
+  <iframe src="slides/02.html" title="Case 01" loading="eager"></iframe>
+  <iframe src="slides/03.html" title="Case 01 results" loading="eager"></iframe>
+  <iframe src="slides/04.html" title="Case 02" loading="eager"></iframe>
+  <iframe src="slides/05.html" title="Why me" loading="eager"></iframe>
+</div></div></main>
+<nav>
+  <button class="btn" id="prev" aria-label="Previous">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count">01 / 05</span>
+  <button class="btn" id="next" aria-label="Next">→</button>
+</nav>
+<div class="rot">Turn your phone sideways for a bigger view</div>
+<script>
+(function(){
+  var frames=[].slice.call(document.querySelectorAll('#deck iframe')), cur=0, dots=document.getElementById('dots');
+  frames.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=function(){go(i);};dots.appendChild(b);});
+  function fit(){
+    var hh=document.querySelector('header').offsetHeight, nh=document.querySelector('nav').offsetHeight;
+    var w=window.innerWidth-40, h=window.innerHeight-hh-nh-14, s=Math.min(w/1280,h/720);
+    var f=document.getElementById('frame'); f.style.width=Math.floor(1280*s)+'px'; f.style.height=Math.floor(720*s)+'px';
+    document.getElementById('deck').style.transform='scale('+s+')';
+  }
+  function go(i){
+    i=Math.max(0,Math.min(frames.length-1,i)); var changed=i!==cur; cur=i;
+    frames.forEach(function(fr,k){fr.classList.toggle('on',k===i);});
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i);});
+    document.getElementById('count').textContent='0'+(i+1)+' / 0'+frames.length;
+    if(changed){try{frames[i].contentWindow.postMessage('pptshow','*');}catch(e){}}
+  }
+  document.getElementById('prev').onclick=function(){go(cur-1);};
+  document.getElementById('next').onclick=function(){go(cur+1);};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+  window.addEventListener('message',function(e){var ok=frames.some(function(fr){return fr.contentWindow===e.source;});if(ok&&e.data&&e.data.nav)go(cur+e.data.nav);});
+  window.addEventListener('resize',fit); fit(); go(0);
+})();
+</script>
+</body>
+</html>
